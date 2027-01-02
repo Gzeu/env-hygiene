@@ -2,11 +2,46 @@
   "slug": "env-hygiene",
   "title": "Env Hygiene",
   "stack": "Node",
+  "version": "1.0.0",
   "description": "Audit .env-style files for duplicate keys, weak default secrets, empty values and naming conventions.",
   "features": "- Detects duplicate variable names\n- Flags weak placeholder secrets (admin, changeme, 123456)\n- Checks UPPER_SNAKE_CASE naming\n- Masks secret values in reports",
   "usage": "Analyze a file or stdin (text or JSON):\n\n```bash\nnode cli.js sample.txt\nnode cli.js - --json < input.txt\nnode cli.js sample.txt --strict\n```\n\nExit code is `1` in `--strict` mode when a `high` severity finding is present, otherwise `0`.",
   "cliHelp": "node cli.js <path|-> [--json] [--strict] [--max-lines N]",
   "engineApi": "import { analyze, formatText, formatJson } from \"./src/core.js\";\n\nconst report = analyze(sampleText);\nconsole.log(formatText(report));\nconsole.log(formatJson(report));",
   "inputPlaceholder": "Paste KEY=VALUE lines here…",
-  "example": "PORT=3000\nAPI_KEY=abc123\napi_key=sk-test-0000000000000000000000000000\nDEBUG=\n"
+  "example": "PORT=3000\nAPI_KEY=abc123\napi_key=sk-test-0000000000000000000000000000\nDEBUG=\n",
+  "schemaVersion": 2,
+  "system": {
+    "pipeline": [
+      "ingest",
+      "normalize",
+      "rules",
+      "score",
+      "report",
+      "compare"
+    ],
+    "modules": [
+      "src/rules.js",
+      "src/engine.js",
+      "src/report.js",
+      "src/core.js",
+      "cli.js",
+      "assets/app.js"
+    ],
+    "commands": [
+      "analyze",
+      "check",
+      "diff",
+      "fmt",
+      "init",
+      "help"
+    ],
+    "formats": [
+      "text",
+      "json",
+      "md",
+      "sarif"
+    ],
+    "reportVersion": "1.0.0"
+  }
 }
