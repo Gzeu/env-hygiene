@@ -1,0 +1,77 @@
+{
+  "tool": "env-hygiene",
+  "version": "1.0.0",
+  "summary": "Checked 4 environment variables and found 4 findings.",
+  "metrics": {
+    "variables": 4,
+    "unique": 3,
+    "findings": 4,
+    "bytes": 77,
+    "lines": 5,
+    "checksum": "f9a267f2",
+    "score": 53,
+    "grade": "D",
+    "high": 1,
+    "warn": 2,
+    "info": 1
+  },
+  "score": 53,
+  "grade": "D",
+  "counts": {
+    "high": 1,
+    "warn": 2,
+    "info": 1
+  },
+  "items": [
+    {
+      "id": "SHORT_SECRET",
+      "level": "warn",
+      "where": "line 2",
+      "message": "Secret-like key 'API_KEY' has a short value"
+    },
+    {
+      "id": "DUPLICATE_KEY",
+      "level": "high",
+      "where": "line 3",
+      "message": "Duplicate key 'api_key' (case-insensitive, first seen on line 2)"
+    },
+    {
+      "id": "BAD_NAMING",
+      "level": "info",
+      "where": "line 3",
+      "message": "'api_key' is not UPPER_SNAKE_CASE"
+    },
+    {
+      "id": "EMPTY_VALUE",
+      "level": "warn",
+      "where": "line 4",
+      "message": "'DEBUG' has an empty value"
+    }
+  ],
+  "rules": [
+    {
+      "id": "SHORT_SECRET",
+      "level": "warn",
+      "message": "Secret-like key 'API_KEY' has a short value",
+      "fix": "Review line 2 and align it with the documented SHORT_SECRET rule."
+    },
+    {
+      "id": "DUPLICATE_KEY",
+      "level": "high",
+      "message": "Duplicate key 'api_key' (case-insensitive, first seen on line 2)",
+      "fix": "Review line 3 and align it with the documented DUPLICATE_KEY rule."
+    },
+    {
+      "id": "BAD_NAMING",
+      "level": "info",
+      "message": "'api_key' is not UPPER_SNAKE_CASE",
+      "fix": "Review line 3 and align it with the documented BAD_NAMING rule."
+    },
+    {
+      "id": "EMPTY_VALUE",
+      "level": "warn",
+      "message": "'DEBUG' has an empty value",
+      "fix": "Review line 4 and align it with the documented EMPTY_VALUE rule."
+    }
+  ]
+}
